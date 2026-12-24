@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">S</span><div><strong>CampusHub</strong><small>Student Portal</small></div></div>
+    <p class="nav-label">MENU</p>
+    <a class="nav-item active" href="#dashboard">▦ &nbsp; Dashboard</a>
+    <a class="nav-item" href="#students">♙ &nbsp; Students</a>
+    <div class="sidebar-note"><strong>Student Management</strong><p>Manage student records in one simple place.</p></div>
+    <div class="sidebar-footer">Session 12 Project</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><span class="eyebrow">OVERVIEW</span><h1>Dashboard</h1></div>
+      <div class="profile"><span class="avatar">A</span><span><strong>Administrator</strong><small>Project demo</small></span></div>
+    </header>
+
+    <section id="dashboard">
+      <div class="welcome">
+        <div><p class="eyebrow light">STUDENT MANAGEMENT SYSTEM</p><h2>Welcome back!</h2><p>Here's an overview of your student records.</p></div>
+        <div class="welcome-mark">✦</div>
+      </div>
+      <div class="stats">
+        <article class="stat-card"><div class="stat-top"><span>Total students</span><span class="stat-icon blue">♙</span></div><strong id="totalStudents">—</strong><small>Registered records</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Courses</span><span class="stat-icon purple">▤</span></div><strong id="totalCourses">—</strong><small>Unique courses</small></article>
+        <article class="stat-card"><div class="stat-top"><span>First-year students</span><span class="stat-icon orange">✧</span></div><strong id="firstYear">—</strong><small>Year level 1</small></article>
+      </div>
+    </section>
+
+    <section id="students" class="students-section">
+      <div class="section-heading"><div><span class="eyebrow">RECORDS</span><h2>Student directory</h2><p>View, search and manage student information.</p></div><button class="primary" id="addButton">＋ Add student</button></div>
+      <div class="toolbar"><input id="searchInput" type="search" placeholder="Search name, student number, email or course..."><span id="recordCount">Loading records...</span></div>
+      <div class="table-wrap">
+        <table><thead><tr><th>STUDENT</th><th>STUDENT NUMBER</th><th>COURSE</th><th>YEAR</th><th>ACTIONS</th></tr></thead>
+        <tbody id="studentRows"><tr><td colspan="5" class="empty">Loading students...</td></tr></tbody></table>
+      </div>
+      <p class="api-note"><span class="status-dot"></span> Live data connected to Flask API and SQLite database</p>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading"><div><span class="eyebrow">STUDENT DETAILS</span><h2 id="modalTitle">Add student</h2></div><button class="close" id="closeModal" aria-label="Close">×</button></div>
+      <form id="studentForm">
+        <label>Student number<input name="student_number" required placeholder="e.g. STU-2026-001"></label>
+        <label>Full name<input name="full_name" required placeholder="Enter full name"></label>
+        <label>Email address<input name="email" type="email" required placeholder="student@example.com"></label>
+        <label>Course<input name="course" required placeholder="e.g. Computer Science"></label>
+        <label>Year level<select name="year_level" required><option value="">Select year</option><option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option><option value="5">Year 5</option><option value="6">Year 6</option></select></label>
+        <p class="form-message" id="formMessage" role="alert"></p>
+        <div class="modal-actions"><button type="button" class="secondary" id="cancelButton">Cancel</button><button class="primary" type="submit" id="saveButton">Save student</button></div>
+      </form>
+    </section>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
